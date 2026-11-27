@@ -9,7 +9,9 @@ run a short program, signal completion, and be polled/reset over the same
 AXI register map everything else in the dispatcher already speaks.
 
 See [NOTES.md](NOTES.md) for the core's ISA coverage, pipeline design, and
-known limitations.
+known limitations. See [docs/testresults.md](docs/testresults.md) for
+cocotb-vs-FPGA benchmark results, and [docs/bugs.md](docs/bugs.md) for
+RTL bugs found and fixed during testing.
 
 ## Requirements
 
@@ -28,7 +30,9 @@ known limitations.
   dev version)
 
 - [optional] Vivado 2025.1 to compile FPGA firmware and program
-- [optional] RV32 cross compiler (tested with riscv32-linux-gnu-gcc 15.2.1) to run non-hex tests such as sum_c, loop_asm
+- [optional] RV32 cross compiler (tested with riscv32-linux-gnu-gcc 15.2.1) to run
+  non-hex tests such as sum_c, loop_asm, sieve_c; see
+  [docs/c-compiler.md](docs/c-compiler.md) for install options
 
 The Chisel library (`io.github.hwspec::garageworks`, see [build.sbt](build.sbt))
 is resolved from Sonatype Central's Maven snapshot repository, so no local
@@ -145,8 +149,13 @@ gwtests/
   tb_rlwimi.py             # custom rlwimi extension test
   tb_rlwimieq.py           # rlwimi-equivalent sequence of plain RV32I instructions
   tb_sum_c.py              # C program test (needs RV32 cross compiler)
+  tb_sieve_c.py            # Sieve of Eratosthenes C program test (needs RV32 cross compiler)
   tb_embeddedasm.py        # embedded-assembly test (needs RV32 cross compiler)
+  tb_base.py               # shared base class for the tb_*.py testbenches
   srv32i_bridge.py         # SRV32I-specific COCOTB_Bridge subclass
+  target_bridge.py         # sim/FPGA target selection helper
+  rv32i_sim.py             # standalone, non-pipelined RV32I ISA simulator (golden-model oracle)
+  rv32i_compile.py         # asm/C -> machine-code word list, used by the C/asm tb_*.py tests
   srv32i.mk                # repo-specific settings included by Makefile.gw
   Makefile.gw              # make <test> (sim), make hw_<test> (V80), make list
 ```

@@ -1,5 +1,9 @@
 # SRV32I RTL bugs found during FPGA/cocotb testing
 
+**Status: no outstanding bugs.** All three bugs below are fixed and
+re-verified; this page is kept as a historical reference, not an open
+issue tracker.
+
 Detailed root-cause write-ups for hardware bugs surfaced while developing
 the test suite described in [testresults.md](testresults.md). All three
 were found through FPGA-in-the-loop testing (one) or cross-checking against

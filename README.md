@@ -8,10 +8,11 @@ lightweight **test scheduler inside an AXI dispatcher**: something that can
 run a short program, signal completion, and be polled/reset over the same
 AXI register map everything else in the dispatcher already speaks.
 
-See [NOTES.md](NOTES.md) for the core's ISA coverage, pipeline design, and
+See [docs/core.md](docs/core.md) for the core's ISA coverage, pipeline design, and
 known limitations. See [docs/testresults.md](docs/testresults.md) for
 cocotb-vs-FPGA benchmark results, and [docs/bugs.md](docs/bugs.md) for
-RTL bugs found and fixed during testing.
+RTL bugs found and fixed during testing. See [docs/todo.md](docs/todo.md)
+for the open-items list.
 
 ## Requirements
 
